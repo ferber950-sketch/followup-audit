@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "followup-audit"
+version = "0.1.0"
+description = "Privacy-first audit of unanswered messages and overdue commitments."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Followup Audit contributors"}]
+keywords = ["crm", "customer-support", "follow-up", "sla", "audit", "privacy"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.scripts]
+followup-audit = "followup_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

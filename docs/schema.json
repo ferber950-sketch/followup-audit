@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Followup Audit dataset v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": {"const": 1},
+    "messages": {"type": "array", "items": {"$ref": "#/$defs/message"}},
+    "commitments": {"type": "array", "items": {"$ref": "#/$defs/commitment"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "thread_id", "at", "direction"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "thread_id": {"$ref": "#/$defs/id"},
+        "at": {"$ref": "#/$defs/timestamp"},
+        "direction": {"enum": ["inbound", "outbound"]},
+        "requires_reply": {"type": "boolean"},
+        "resolves_reply": {"type": "boolean"}
+      },
+      "allOf": [
+        {"if": {"properties": {"direction": {"const": "inbound"}}}, "then": {"properties": {"resolves_reply": {"const": false}}}},
+        {"if": {"properties": {"direction": {"const": "outbound"}}}, "then": {"properties": {"requires_reply": {"const": false}}}}
+      ]
+    },
+    "commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "thread_id", "created_at", "due_at"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "thread_id": {"$ref": "#/$defs/id"},
+        "created_at": {"$ref": "#/$defs/timestamp"},
+        "due_at": {"$ref": "#/$defs/timestamp"},
+        "completed_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+      }
+    }
+  }
+}

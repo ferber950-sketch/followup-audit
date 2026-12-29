@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest an improvement to the audit engine or integration contract.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you solving?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed approach
+    validations:
+      required: true

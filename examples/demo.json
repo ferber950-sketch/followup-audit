@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "messages": [
+    {"id": "m1", "thread_id": "case-001", "at": "2026-12-26T09:00:00Z", "direction": "inbound"},
+    {"id": "m2", "thread_id": "case-001", "at": "2026-12-26T09:01:00Z", "direction": "outbound", "resolves_reply": false},
+    {"id": "m3", "thread_id": "case-001", "at": "2026-12-27T13:00:00+01:00", "direction": "inbound"},
+    {"id": "m4", "thread_id": "case-002", "at": "2026-12-27T11:00:00Z", "direction": "inbound"},
+    {"id": "m5", "thread_id": "case-002", "at": "2026-12-27T12:00:00Z", "direction": "outbound"},
+    {"id": "m6", "thread_id": "case-003", "at": "2026-12-29T10:00:00Z", "direction": "inbound"},
+    {"id": "m7", "thread_id": "case-004", "at": "2026-12-28T15:00:00Z", "direction": "inbound", "requires_reply": false}
+  ],
+  "commitments": [
+    {"id": "c1", "thread_id": "case-002", "created_at": "2026-12-27T12:00:00Z", "due_at": "2026-12-28T16:00:00Z"},
+    {"id": "c2", "thread_id": "case-005", "created_at": "2026-12-28T09:00:00Z", "due_at": "2026-12-30T16:00:00Z"},
+    {"id": "c3", "thread_id": "case-002", "created_at": "2026-12-26T09:00:00Z", "due_at": "2026-12-28T12:00:00Z", "completed_at": "2026-12-27T13:00:00Z"}
+  ]
+}
